@@ -1,0 +1,246 @@
+/* === Page === */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  margin: 0;
+  color: #e2e8f0;
+}
+
+/* === Pokédex Shell === */
+.pokedex-container {
+  background: #111827;
+  border: 2px solid #4c1d95;
+  border-radius: 18px;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+}
+
+/* Glow line */
+.pokedex-container::before {
+  content: '';
+  position: absolute;
+  top: 60px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #7c3aed, transparent);
+}
+
+/* === Header === */
+.dex-header {
+  background: #1f2937;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #4c1d95;
+}
+
+/* Camera */
+.dex-camera {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #38bdf8, #0ea5e9);
+  box-shadow: 0 0 12px #38bdf8;
+  position: relative;
+}
+.dex-camera::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+}
+
+/* Lights */
+.dex-lights { display: flex; gap: 6px; }
+.light {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.light.red    { background: #ef4444; }
+.light.yellow { background: #facc15; }
+.light.green  { background: #22c55e; }
+
+/* Title */
+.dex-title {
+  margin-left: auto;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #a78bfa;
+}
+
+/* === Screen === */
+.dex-screen {
+  background: #020617;
+  margin: 16px;
+  border-radius: 10px;
+  border: 1px solid #334155;
+  padding: 1.5rem;
+  box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+.dex-screen h2 {
+  font-size: 13px;
+  text-align: center;
+  color: #38bdf8;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 6px;
+}
+
+/* === Form === */
+.pokemon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+}
+
+/* Inputs */
+.form-group input {
+  height: 36px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0 10px;
+  background: #020617;
+  color: #e2e8f0;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 6px #7c3aed;
+}
+
+/* === Button === */
+.btn-submit {
+  width: 100%;
+  height: 38px;
+  background: linear-gradient(135deg, #7c3aed, #22d3ee);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-submit:hover {
+  opacity: 0.85;
+}
+
+.btn-submit:active {
+  transform: scale(0.97);
+}
+
+/* === Footer === */
+.dex-footer {
+  background: #020617;
+  padding: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* === Divider === */
+hr {
+  border: none;
+  border-top: 1px solid #1e293b;
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 11px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* === Grid === */
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* === Cards === */
+.pokemon-card {
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 12px;
+  transition: 0.2s;
+}
+
+.pokemon-card:hover {
+  border-color: #7c3aed;
+  transform: translateY(-2px);
+}
+
+/* Card top glow */
+.pokemon-card::before {
+  content: '';
+  display: block;
+  height: 2px;
+  background: linear-gradient(to right, #7c3aed, #22d3ee);
+  margin-bottom: 8px;
+}
+
+/* Text */
+.card-number {
+  font-size: 10px;
+  color: #64748b;
+}
+
+.card-info strong {
+  font-size: 14px;
+  color: #22d3ee;
+}
+
+.card-info span {
+  font-size: 10px;
+  background: #020617;
+  border: 1px solid #334155;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #a7f3d0;
+}
+
+.card-info p {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* === Type badges (updated colors) === */
+.type-fire     { background: #7f1d1d; color: #fca5a5; }
+.type-water    { background: #1e3a8a; color: #93c5fd; }
+.type-grass    { background: #14532d; color: #86efac; }
+.type-electric { background: #78350f; color: #fde68a; }
+.type-fairy    { background: #701a75; color: #f0abfc; }
+.type-psychic  { background: #312e81; color: #c4b5fd; }
+.type-normal   { background: #374151; color: #d1d5db; }
